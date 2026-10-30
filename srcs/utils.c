@@ -48,7 +48,7 @@ void	ft_putnbr_u(unsigned int n)
 	}
 }
 
-void	ft_hex(int n)
+void	ft_hex(unsigned int n)
 {
 	char	*a;
 	long	nb;
@@ -56,19 +56,12 @@ void	ft_hex(int n)
 	a = "0123456789abcdef";
 	nb = n;
 	if (nb < 0)
-	{
 		nb = -nb;
-		write(1, "-", 1);
-	}
-	if (nb <= 16)
-		ft_putchar(a[nb]);
-	else
-	{
+	if (nb > 16)
 		ft_hex(nb / 16);
-		ft_putchar(a[(nb % 16)]);
-	}
+	ft_putchar(a[(nb % 16)]);
 }
-int	ft_len(char *a)
+int	ft_len(const char *a)
 {
 	int i;
 	i = 0;

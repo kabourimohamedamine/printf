@@ -1,6 +1,6 @@
 #include "../includes/utils.h"
 
-int	ft_atoi(char **c)
+int	ft_atoi(const char **c)
 {
 	int	res;
 
@@ -39,7 +39,7 @@ void	choise(char str, va_list *par)
 	else if (str == 'u')
 		ft_putnbr_u(va_arg(*par, unsigned int));
 	else if (str == 'p')
-		ft_pointer(va_arg(*par, void *));
+		adress(va_arg(*par, void *));
 	else if (str == 'x')
 		ft_hex(va_arg(*par, int));
 	else if (str == 'X')

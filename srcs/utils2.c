@@ -1,6 +1,7 @@
+
 #include "../includes/utils.h"
 
-void	ft_hex_up(int n)
+void	ft_hex_up(unsigned int n)
 {
 	char	*a;
 	long	nb;
@@ -8,17 +9,10 @@ void	ft_hex_up(int n)
 	a = "0123456789ABCDEF";
 	nb = n;
 	if (nb < 0)
-	{
 		nb = -nb;
-		write(1, "-", 1);
-	}
-	if (nb <= 16)
-		ft_putchar(a[nb]);
-	else
-	{
+	if (nb > 16)
 		ft_hex_up(nb / 16);
-		ft_putchar(a[(nb % 16)]);
-	}
+	ft_putchar(a[(nb % 16)]);
 }
 
 void	ft_print_memory(unsigned long n)
@@ -34,7 +28,13 @@ void	ft_print_memory(unsigned long n)
 		ft_putchar(a[n % 16]);
 	}
 }
+void	adress(void *nb)
+{
+	unsigned long	n;
 
+	n = (unsigned long)nb;
+	ft_print_memory(n);
+}
 void	ft_pointer(void *n)
 {
 	unsigned long	nb;

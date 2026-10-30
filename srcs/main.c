@@ -3,7 +3,9 @@
 int	ft_printf(const char *str, ...)
 {
 	va_list	par;
+	int		count;
 
+	count = 0;
 	va_start(par, str);
 	while (*str != '\0')
 	{
@@ -17,10 +19,10 @@ int	ft_printf(const char *str, ...)
 		str++;
 	}
 	va_end(par);
-	return (1);
+	return (count);
 }
 
-void	flags(char **c, va_list *par)
+void	flags(const char **c, va_list *par)
 {
 	if (**c == '-')
 		minus(c, par);
@@ -28,11 +30,15 @@ void	flags(char **c, va_list *par)
 		zeros(c, par);
 	else if (**c == '.')
 		points(c, par);
+	else if (**c == '+')
+		plus(c, par);
+	else if (**c == '#')
+		hash(c, par);
 	else
 		choise(**c, par);
 }
 
-void	points(char **c, va_list *par)
+void	points(const char **c, va_list *par)
 {
 	int	i;
 	int	j;
@@ -53,7 +59,7 @@ void	points(char **c, va_list *par)
 		write(1, va_arg(*par, char *), i);
 }
 
-void	zeros(char **c, va_list *par)
+void	zeros(const char **c, va_list *par)
 {
 	int	i;
 	int	j;
@@ -69,7 +75,7 @@ void	zeros(char **c, va_list *par)
 	choise(**c, par);
 }
 
-void	minus(char **c, va_list *par)
+void	minus(const char **c, va_list *par)
 {
 	int	i;
 	int	j;
@@ -83,4 +89,31 @@ void	minus(char **c, va_list *par)
 		write(1, " ", 1);
 		j++;
 	}
+}
+
+void	plus(const char **c, va_list *par)
+{
+	int	i;
+
+	(*c)++;
+	if (**c == 'd')
+	{
+		i = va_arg(*par, int);
+		if (i >= 0)
+			write(1, "+", 1);
+		ft_putnbr(i);
+	}
+	else
+		choise(**c, par);
+}
+void	hash(const char **c, va_list *par)
+{
+	(*c)++;
+	if (**c == 'p')
+		ft_pointer(va_arg(*par, void *));
+	else
+		choise(**c, par);
+}
+void	space(const char **c, va_list *par)
+{
 }
