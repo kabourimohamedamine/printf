@@ -5,6 +5,8 @@
 # include <stdio.h>
 # include <unistd.h>
 
+int     specifier_counter();
+int     ft_counter(const char *c, va_list par);
 int		ft_printf(const char *str, ...);
 void	hash(const char **c, va_list *par);
 void	ft_putnbr(int n);
@@ -16,7 +18,7 @@ void	ft_print_memory(unsigned long n);
 void	adress(void *nb);
 void	ft_hex_up(unsigned int n);
 void	ft_pointer(void *n);
-void	choise(char str, va_list *par);
+void	choice(char str, va_list *par);
 void	flags(const char **c, va_list *par);
 void	minus(const char **c, va_list *par);
 int		ft_atoi(const char **c);
@@ -28,4 +30,6 @@ int		ft_len_hex(int a);
 void	zeros(const char **c, va_list *par);
 void	points(const char **c, va_list *par);
 void	plus(const char **c, va_list *par);
+void	space(const char **c, va_list *par);
+int ft_atoi_space(const char **c);
 #endif

@@ -1,4 +1,4 @@
-#include "../includes/utils.h"
+#include "../includes/ft_printf.h"
 
 int	ft_atoi(const char **c)
 {
@@ -13,22 +13,29 @@ int	ft_atoi(const char **c)
 	return (res);
 }
 
-int	ft_ult_len(char c, va_list par)
+int ft_ult_len(char c, va_list par)
 {
-	if (c == 's')
-		return (ft_len(va_arg(par, char *)));
-	else if (c == 'd' || c == 'i')
-		return (ft_len_num(va_arg(par, int)));
-	else if (c == 'u')
-		return (ft_len_unum(va_arg(par, int)));
-	else if (c == 'x' || c == 'X')
-		return (ft_len_hex(va_arg(par, int)));
-	else if (c == 'p')
-		return (ft_len_hex(va_arg(par, unsigned long)) + 4);
-	return (1);
+    va_list copy;
+    int len;
+
+    va_copy(copy, par);
+    if (c == 's')
+        len = ft_len(va_arg(copy, char *));
+    else if (c == 'd' || c == 'i')
+        len = ft_len_num(va_arg(copy, int));
+    else if (c == 'u')
+        len = ft_len_unum(va_arg(copy, unsigned int));
+    else if (c == 'x' || c == 'X')
+        len = ft_len_hex(va_arg(copy, unsigned int));
+    else if (c == 'p')
+        len = ft_len_hex(va_arg(copy, unsigned long)) + 2;
+    else
+        len = 1;
+    va_end(copy);
+    return (len);
 }
 
-void	choise(char str, va_list *par)
+void	choice(char str, va_list *par)
 {
 	if (str == 'c')
 		ft_putchar(va_arg(*par, int));
@@ -47,7 +54,11 @@ void	choise(char str, va_list *par)
 	else if (str == '%')
 		write(1, "%", 1);
 	else
-		write(1, "error", 5);
+	{
+		write(1, "\033[31m", 5);
+    	write(1, "error a l7mar", 13);
+    	write(1, "\033[0m", 4);
+	}
 }
 
 int	ft_len_num(int a)
