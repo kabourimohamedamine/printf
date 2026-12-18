@@ -1,33 +1,23 @@
-#CC = cc
-#CFLAGS = -Wall -Wextra -Werror
-#INC = includes/utils.h
-#
-#SRCS = srcs/main.c srcs/utils.c srcs/utils2.c srcs/utils3.c
-#
-#OBJS = $(SRCS:.c=.o)
-#
-#NAME = printf.a
-#
-#all: $(NAME)
-#
-#$(NAME): $(OBJS)
-#	ar rcs $(NAME) $(OBJS)
-#
-#
-#
-#%.o: %.c $(INC)
-#	$(CC) $(CFLAGS) -I. -c $< -o $@
-#
-#clean:
-#	rm -f $(OBJS)
-#
-#fclean: clean`
-#	rm -f $(NAME)
-#
-#re: fclean all
-#
-#.PHONY:clean
-all :
-	@cc -Wall -Wextra -Werror srcs/*
-	@./a.out
-	@rm -rf a.out
+NAME	= libftprintf.a
+CC		= cc
+CFLAGS	= -Wall -Wextra -Werror
+SRCS	= ft_printf.c parser.c parse_flag.c ft_put.c ft_text.c ft_num.c
+OBJS	= $(SRCS:.c=.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJS)
+	ar rcs $(NAME) $(OBJS)
+
+%.o: %.c ft_printf.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJS)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re
